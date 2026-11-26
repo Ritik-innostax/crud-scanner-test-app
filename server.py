@@ -11,6 +11,7 @@ Reset: restart the server (data is in memory).
 import copy
 import http.server
 import json
+import os
 import re
 import sys
 import threading
@@ -194,7 +195,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8090
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"CRUD test app on http://127.0.0.1:{port}/", flush=True)
+    # Hosts such as Render set PORT and need 0.0.0.0; locally the app stays on 127.0.0.1
+    hosted = "PORT" in os.environ
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8090))
+    host = "0.0.0.0" if hosted else "127.0.0.1"
+    server = http.server.ThreadingHTTPServer((host, port), Handler)
+    print(f"CRUD test app on http://{host}:{port}/", flush=True)
     server.serve_forever()
