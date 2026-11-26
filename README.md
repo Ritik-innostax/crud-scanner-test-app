@@ -9,6 +9,17 @@ A small in-memory CRUD app (Python standard library only) for testing the QA sca
 
 Seeded records: customers 1-3, products 1-3. Restart the server to reset the data.
 
+## Deploy on Render
+
+Create a Web Service from this repo:
+
+- Runtime: Python 3
+- Build command: `echo "no dependencies"`
+- Start command: `python3 server.py`
+- Instance type: Free
+
+The server reads the `PORT` variable Render sets and listens on all interfaces.
+
 ## API
 
 - `GET/POST /api/customers`, `GET/PUT/PATCH/DELETE /api/customers/<id>`
